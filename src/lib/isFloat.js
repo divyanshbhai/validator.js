@@ -6,7 +6,8 @@ export default function isFloat(str, options) {
   assertString(str);
   options = options || {};
   const float = new RegExp(`^(?:[-+])?(?:[0-9]+)?(?:\\${options.locale ? decimal[options.locale] : '.'}[0-9]*)?(?:[eE][\\+\\-]?(?:[0-9]+))?$`);
-  if (str === '' || str === '.' || str === ',' || str === '-' || str === '+') {
+  // Check for invalid combinations of signs and decimal separators
+  if (/^[+-]?[.٫,]?$/.test(str)) {
     return false;
   }
   const value = parseFloat(str.replace(',', '.'));
