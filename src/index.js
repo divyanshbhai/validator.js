@@ -47,6 +47,7 @@ import isDivisibleBy from './lib/isDivisibleBy';
 import isHexColor from './lib/isHexColor';
 import isRgbColor from './lib/isRgbColor';
 import isHSL from './lib/isHSL';
+import isColor from './lib/isColor';
 
 import isISRC from './lib/isISRC';
 
@@ -179,6 +180,7 @@ const validator = {
   isHexColor,
   isRgbColor,
   isHSL,
+  isColor,
   isISRC,
   isMD5,
   isHash,

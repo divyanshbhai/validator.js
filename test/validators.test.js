@@ -4896,6 +4896,188 @@ describe('Validators', () => {
     });
   });
 
+  it('should validate CSS color strings', () => {
+    test({
+      validator: 'isColor',
+      valid: [
+        // Hex colors
+        '#ff0000',
+        '#FF0000',
+        '#f00',
+        '#F00',
+        '#ff0000ff',
+        '#FF0000FF',
+        '#f00f',
+        '#F00F',
+        'ff0000',
+        'FF0000',
+        'f00',
+        'F00',
+        'ff0000ff',
+        'FF0000FF',
+        'f00f',
+        'F00F',
+        // RGB colors
+        'rgb(255,0,0)',
+        'rgb(255, 0, 0)',
+        'rgb(100%, 0%, 0%)',
+        'rgb(100%, 0%, 0%)',
+        'rgba(255,0,0,1)',
+        'rgba(255, 0, 0, 1)',
+        'rgba(255,0,0,0.5)',
+        'rgba(100%, 0%, 0%, 0.5)',
+        // HSL colors
+        'hsl(0,100%,50%)',
+        'hsl(0, 100%, 50%)',
+        'hsl(360, 100%, 50%)',
+        'hsla(0,100%,50%,1)',
+        'hsla(0, 100%, 50%, 1)',
+        'hsla(0,100%,50%,0.5)',
+        'hsl(270 60% 70%)',
+        'hsla(270, 60%, 50%, .15)',
+      ],
+      invalid: [
+        'invalid',
+        '#gg0000',
+        '#ff00',
+        'rgb(256,0,0)',
+        'rgb(255,0)',
+        'hsl(361,100%,50%)',
+        'hsl(0,101%,50%)',
+        'rgba(255,0,0,2)',
+        'hsla(0,100%,50%,2)',
+        '',
+        'red',
+        'blue',
+        '#',
+        'rgb()',
+        'hsl()',
+      ],
+    });
+  });
+
+  it('should validate CSS color strings with specific format', () => {
+    test({
+      validator: 'isColor',
+      args: [{ format: 'hex' }],
+      valid: [
+        '#ff0000',
+        '#FF0000',
+        '#f00',
+        '#F00',
+        '#ff0000ff',
+        'ff0000',
+        'f00',
+      ],
+      invalid: [
+        'rgb(255,0,0)',
+        'hsl(0,100%,50%)',
+        '#gg0000',
+        'invalid',
+      ],
+    });
+
+    test({
+      validator: 'isColor',
+      args: [{ format: 'rgb' }],
+      valid: [
+        'rgb(255,0,0)',
+        'rgb(255, 0, 0)',
+        'rgba(255,0,0,1)',
+        'rgba(255, 0, 0, 0.5)',
+      ],
+      invalid: [
+        '#ff0000',
+        'hsl(0,100%,50%)',
+        'rgb(256,0,0)',
+        'invalid',
+      ],
+    });
+
+    test({
+      validator: 'isColor',
+      args: [{ format: 'hsl' }],
+      valid: [
+        'hsl(0,100%,50%)',
+        'hsl(0, 100%, 50%)',
+        'hsla(0,100%,50%,1)',
+        'hsla(0, 100%, 50%, 0.5)',
+      ],
+      invalid: [
+        '#ff0000',
+        'rgb(255,0,0)',
+        'hsl(361,100%,50%)',
+        'invalid',
+      ],
+    });
+
+    test({
+      validator: 'isColor',
+      args: [{ format: 'hexa' }],
+      valid: [
+        '#ff0000ff',
+        '#FF0000FF',
+        '#f00f',
+        '#F00F',
+        'ff0000ff',
+        'f00f',
+      ],
+      invalid: [
+        '#ff0000',
+        '#f00',
+        'rgb(255,0,0)',
+        'hsl(0,100%,50%)',
+        'invalid',
+      ],
+    });
+
+    test({
+      validator: 'isColor',
+      args: [{ format: 'rgba' }],
+      valid: [
+        'rgba(255,0,0,1)',
+        'rgba(255, 0, 0, 0.5)',
+        'rgba(100%, 0%, 0%, 0.5)',
+      ],
+      invalid: [
+        'rgb(255,0,0)',
+        '#ff0000',
+        'hsl(0,100%,50%)',
+        'rgba(255,0,0,2)',
+        'invalid',
+      ],
+    });
+
+    test({
+      validator: 'isColor',
+      args: [{ format: 'hsla' }],
+      valid: [
+        'hsla(0,100%,50%,1)',
+        'hsla(0, 100%, 50%, 0.5)',
+        'hsla(270, 60%, 50%, .15)',
+      ],
+      invalid: [
+        'hsl(0,100%,50%)',
+        '#ff0000',
+        'rgb(255,0,0)',
+        'hsla(0,100%,50%,2)',
+        'invalid',
+      ],
+    });
+
+    test({
+      validator: 'isColor',
+      args: [{ format: 'invalid' }],
+      valid: [],
+      invalid: [
+        '#ff0000',
+        'rgb(255,0,0)',
+        'hsl(0,100%,50%)',
+        'invalid',
+      ],
+    });
+  });
+
   it('should validate rgb color strings', () => {
     test({
       validator: 'isRgbColor',
