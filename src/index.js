@@ -130,6 +130,7 @@ import isLicensePlate from './lib/isLicensePlate';
 import isStrongPassword from './lib/isStrongPassword';
 
 import isVAT from './lib/isVAT';
+import isRG from './lib/isRG';
 
 const version = '13.15.15';
 
@@ -246,6 +247,7 @@ const validator = {
   isTime,
   isLicensePlate,
   isVAT,
+  isRG,
   ibanLocales,
 };
 
